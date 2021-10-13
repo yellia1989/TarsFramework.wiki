@@ -7,4 +7,20 @@ NodeServer的作用是管理一台机器，主要工作：
    参考资料：  
    [监控策略](https://tarscloud.github.io/TarsDocs/dev/tars-monitor.html)
 
-3、【发布】接收AdminRegistryServer的指令部署新的进程   
+3、【发布】接收AdminRegistryServer的指令部署新的进程  
+
+4、CommanStart逻辑
+  a. 正在启动中的和已经启动的不能重复启动    
+  b. 只有处于停止状态的才能启动     
+  c. 设置ServerObj状态为Activating,_enabled=true,_patched=true  
+  d. 启动成功更新pid，_started, _startTime  
+  e. 启动失败pid=0,设置ServerObj状态为Inactive,_started=false  
+
+5、CommandStop逻辑
+
+6、CheckAlive逻辑
+  a. 通过向进程发送kill -0信号来判断进程是否存在  
+  b. 对于正在启动的进程检查是否超过了规定阈值，超过了阈值则走CommandStop逻辑  
+  c. 对于已经启动的进程检查是否超过了规定阈值，超过了阈值则走CommandStop逻辑  
+  d. 对于已经停止的进程，如果_enabled=true,__loaded=true,_patched=true，并且没有触发启动次数阈值则走CommandStart逻辑  
+  
