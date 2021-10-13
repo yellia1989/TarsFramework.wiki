@@ -28,4 +28,6 @@ NodeServer的作用是管理一台机器，主要工作：
   b. 对于正在启动的进程检查是否超过了规定阈值，超过了阈值则走CommandStop逻辑  
   c. 对于已经启动的进程检查是否超过了规定阈值，超过了阈值则走CommandStop逻辑  
   d. 对于已经停止的进程，如果_enabled=true,__loaded=true,_patched=true，并且没有触发启动次数阈值则走CommandStart逻辑  
+
+7、CommandPatch逻辑  
   
