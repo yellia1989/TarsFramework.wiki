@@ -30,4 +30,6 @@ NodeServer的作用是管理一台机器，主要工作：
   d. 对于已经停止的进程，如果_enabled=true,__loaded=true,_patched=true，并且没有触发启动次数阈值则走CommandStart逻辑  
 
 7、CommandPatch逻辑  
-  
+  a. 从PatchServer下载要更新的包到临时目录  
+  b. 备份之前的目录  
+  c. 重命名临时目录  
