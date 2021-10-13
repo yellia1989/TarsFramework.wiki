@@ -17,6 +17,11 @@ NodeServer的作用是管理一台机器，主要工作：
   e. 启动失败pid=0,设置ServerObj状态为Inactive,_started=false  
 
 5、CommandStop逻辑
+  a. 如果是NodeServer主动停止，则设置_enabled=true,之后也要主动start,CheckAlive逻辑不会自动拉起 
+  b. 如果已经停止了则直接返回  
+  c. 正在更新过程中不能停止 
+  d. 先尝试调用adminObj进行停止，失败后直接kill -9  
+  e. 停止成功后设置ServerObj状态为Inactive,_started=false  
 
 6、CheckAlive逻辑  
   a. 通过向进程发送kill -0信号来判断进程是否存在  
